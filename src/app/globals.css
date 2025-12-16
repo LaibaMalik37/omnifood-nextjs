@@ -1,26 +1,333 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ----------------------------------
+   01 TYPOGRAPHY SYSTEM
+------------------------------------ */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-size: 62.5%; /* 10px = 1rem */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Rubik", sans-serif;
+  line-height: 1;
+  font-weight: 400;
+  color: #f1f1f1; /* light text for dark bg */
+  background-color: #121212; /* DARK BACKGROUND */
+}
+
+/* ----------------------------------
+   GENERAL REUSABLE COMPONENTS
+------------------------------------ */
+.container {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 9.6rem;
+}
+
+.grid--2-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid--3-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid--4-cols {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ----------------------------------
+   HEADINGS
+------------------------------------ */
+.heading-primary,
+.heading-secondary,
+.heading-tertiary {
+  font-weight: 700;
+  color: #e0e0e0; /* light headings for dark bg */
+  letter-spacing: -0.5px;
+}
+
+.heading-primary {
+  font-size: 5.2rem;
+  line-height: 1.05;
+  margin-bottom: 3.2rem;
+}
+
+.heading-secondary {
+  font-size: 4.4rem;
+  line-height: 1.2;
+  margin-bottom: 9.6rem;
+}
+
+.heading-tertiary {
+  font-size: 3.6rem;
+  line-height: 1.2;
+  margin-bottom: 3.2rem;
+}
+
+.subheading {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #0ff; /* neon subheading for dark */
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+  letter-spacing: 0.75px;
+}
+
+/* ----------------------------------
+   BUTTONS
+------------------------------------ */
+.btn:link,
+.btn:visited {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 2rem;
+  font-weight: 600;
+  padding: 1.6rem 3.2rem;
+  border-radius: 9px;
+  transition: all 0.3s;
+}
+
+.btn--full:link,
+.btn--full:visited {
+  background-color: #0ff; /* neon button for dark bg */
+  color: #121212;
+}
+
+.btn--full:hover,
+.btn--full:active {
+  background-color: #0ff; /* neon blue hover */
+  box-shadow:
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 30px #0ff;
+}
+
+.btn--outline:link,
+.btn--outline:visited {
+  background-color: #121212;
+  color: #0ff;
+  border: 2px solid #0ff;
+}
+
+.btn--outline:hover,
+.btn--outline:active {
+  background-color: #1f1f1f;
+  box-shadow: inset 0 0 0 2px #0ff;
+}
+
+.margin-right-sm {
+  margin-right: 1.6rem !important;
+}
+
+/* ----------------------------------
+   HEADER
+------------------------------------ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a1a1a; /* dark header */
+  height: 9.6rem;
+  padding: 0 4.8rem;
+}
+
+.logo {
+  height: 5rem; /* thoda bada logo */
+}
+
+/* ----------------------------------
+   NAVIGATION
+------------------------------------ */
+.main-nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+}
+
+.main-nav-link:link,
+.main-nav-link:visited {
+  display: inline-block;
+  text-decoration: none;
+  color: #f1f1f1;
+  font-weight: 500;
+  font-size: 1.8rem;
+  transition: all 0.3s;
+}
+
+.main-nav-link:hover,
+.main-nav-link:active {
+  color: #0ff;
+}
+
+.main-nav-link.nav-cta:link,
+.main-nav-link.nav-cta:visited {
+  padding: 1.2rem 2.4rem;
+  border-radius: 9px;
+  color: #121212;
+  background-color: #0ff;
+}
+
+.main-nav-link.nav-cta:hover,
+.main-nav-link.nav-cta:active {
+  background-color: #0ff; /* neon blue hover */
+  box-shadow:
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 30px #0ff;
+}
+
+/* ----------------------------------
+   HERO SECTION
+------------------------------------ */
+.section-hero {
+  background-color: #121212;
+  padding: 4.8rem 0 9.6rem;
+}
+
+.hero {
+  max-width: 130rem;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9.6rem;
+  align-items: center;
+}
+
+.hero-description {
+  font-size: 2rem;
+  line-height: 1.6;
+  margin-bottom: 4.8rem;
+  color: #e0e0e0;
+}
+
+.hero-img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ----------------------------------
+   DELIVERED MEALS
+------------------------------------ */
+.delivered-meals {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: 8rem;
+}
+
+.delivered-imgs {
+  display: flex;
+}
+
+.delivered-imgs img:first-child {
+  height: 4.8rem;
+  width: 4.8rem;
+  border-radius: 50%;
+  border: 3px solid #1a1a1a;
+  margin-right: -1.6rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.delivered-imgs img:not(:first-child) {
+  height: 3.2rem;
+  width: 3.2rem;
+  border-radius: 50%;
+  border: 3px solid #1a1a1a;
+  margin-right: -1.6rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.delivered-text {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #f1f1f1;
+}
+
+.delivered-text span {
+  color: #0ff;
+  font-weight: 700;
+}
+
+/* ----------------------------------
+   HOW IT WORKS SECTION
+------------------------------------ */
+.section-how {
+  padding: 9.6rem 0;
+  background-color: #121212;
+}
+
+.step-number {
+  font-size: 8.6rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 1.2rem;
+}
+
+.step-description {
+  font-size: 1.8rem;
+  line-height: 1.8;
+  color: #f1f1f1;
+}
+
+.step-img-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-img {
+  width: 38%;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ----------------------------------
+   HOLOGRAPHIC HOVER EFFECT (ALL IMAGES)
+------------------------------------ */
+img {
+  position: relative;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 15px rgba(0, 255, 255, 0.6),
+    0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(0, 255, 255, 0.35),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+img:hover::after {
+  opacity: 1;
+  transform: translateX(100%);
 }
